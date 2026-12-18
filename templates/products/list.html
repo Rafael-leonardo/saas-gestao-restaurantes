@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Produtos | Gestão Restaurante{% endblock %}
+{% block page_name %}Produtos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="products-page">
+
+    <div class="products-header">
+        <div>
+            <h1>Produtos</h1>
+            <p>Gerencie o cardápio do seu restaurante.</p>
+            <span class="restaurant-name">
+                {{ restaurant.name }}
+            </span>
+        </div>
+
+        <a href="{% url 'product_create' %}" class="btn-primary">
+            + Novo produto
+        </a>
+    </div>
+
+    <div class="products-summary">
+        <div class="summary-card">
+            <span>Total de produtos</span>
+            <strong>{{ products.count }}</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Produtos ativos</span>
+            <strong>{{ active_count }}</strong>
+        </div>
+    </div>
+
+    <div class="products-container">
+
+        <div class="products-table-header">
+            <h2>Cardápio cadastrado</h2>
+        </div>
+
+        {% if products %}
+
+        <div class="table-responsive">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                        <th>Editar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>
+                            <strong>{{ product.name }}</strong>
+                            {% if product.description %}
+                            <small>{{ product.description|truncatechars:60 }}</small>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ product.category|default:"Sem categoria" }}
+                        </td>
+
+                        <td>
+                            R$ {{ product.price|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {% if product.active %}
+                            <span class="status-badge active">Ativo</span>
+                            {% else %}
+                            <span class="status-badge inactive">Inativo</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{% url 'product_toggle' product.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                    class="btn-toggle {% if product.active %}deactivate{% else %}activate{% endif %}">
+                                    {% if product.active %}
+                                    Desativar
+                                    {% else %}
+                                    Ativar
+                                    {% endif %}
+                                </button>
+                            </form>
+                            <a href="{% url 'product_edit' product.id %}" class="btn-edit">
+                                Editar
+                            </a>
+                            <form method="POST" action="{% url 'product_delete' product.id %}"
+                                onsubmit="return confirm('Deseja realmente remover este produto do cardápio?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn-delete">
+                                    Remover
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-products">
+            <h3>Nenhum produto cadastrado</h3>
+            <p>Comece adicionando os produtos do seu cardápio.</p>
+
+            <a href="{% url 'product_create' %}" class="btn-primary">
+                Cadastrar primeiro produto
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Restaurantes | Gestão Restaurante{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/restaurants.css' %}">
+{% endblock %}
+
+{% block page_name %}Restaurantes{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Restaurantes</h1>
+        <p>Gerencie seus estabelecimentos cadastrados.</p>
+    </div>
+
+    <a href="{% url 'restaurant_create' %}" class="btn-primary">
+        + Novo restaurante
+    </a>
+</div>
+
+<div class="restaurant-grid">
+
+    {% for membership in memberships %}
+
+        <article class="restaurant-card">
+
+            <div class="restaurant-card-header">
+                <div class="restaurant-icon">R</div>
+
+                <span class="status-active">
+                    Ativo
+                </span>
+            </div>
+
+            <h2>{{ membership.restaurant.name }}</h2>
+
+            <p class="restaurant-email">
+                {{ membership.restaurant.email }}
+            </p>
+
+            <div class="restaurant-info">
+                <span>Telefone</span>
+                <strong>
+                    {{ membership.restaurant.phone|default:"Não informado" }}
+                </strong>
+            </div>
+
+            <div class="restaurant-info">
+                <span>Seu perfil</span>
+                <strong>{{ membership.get_role_display }}</strong>
+            </div>
+
+            <a
+                href="{% url 'restaurant_detail' membership.restaurant.id %}"
+                class="btn-secondary"
+            >
+                Acessar restaurante
+            </a>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h2>Nenhum restaurante cadastrado</h2>
+
+            <p>
+                Cadastre seu primeiro estabelecimento para começar.
+            </p>
+
+            <a href="{% url 'restaurant_create' %}" class="btn-primary">
+                Cadastrar restaurante
+            </a>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

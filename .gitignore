@@ -1,0 +1,63 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==============================
+# Ambiente virtual
+# ==============================
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# Django
+# ==============================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# ==============================
+# Variáveis de ambiente
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDEs e editores
+# ==============================
+.vscode/
+.idea/
+*.sublime-workspace
+
+# ==============================
+# Sistema operacional
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Testes e cobertura
+# ==============================
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================
+# Arquivos temporários
+# ==============================
+*.tmp
+*.bak
+*.swp

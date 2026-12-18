@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ restaurant.name }} | Gestão Restaurante{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/restaurants.css' %}">
+{% endblock %}
+
+{% block page_name %}Detalhes do Restaurante{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+        <h1>{{ restaurant.name }}</h1>
+        <p>Informações do estabelecimento.</p>
+    </div>
+
+    <a href="{% url 'restaurant_list' %}" class="btn-secondary">
+        Voltar
+    </a>
+
+</div>
+
+<div class="details-container">
+
+    <section class="details-card">
+
+        <h2>Dados cadastrais</h2>
+
+        <div class="detail-row">
+            <span>Nome</span>
+            <strong>{{ restaurant.name }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>CNPJ</span>
+            <strong>{{ restaurant.cnpj|default:"Não informado" }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>E-mail</span>
+            <strong>{{ restaurant.email }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Telefone</span>
+            <strong>{{ restaurant.phone|default:"Não informado" }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Endereço</span>
+            <strong>{{ restaurant.address|default:"Não informado" }}</strong>
+        </div>
+
+    </section>
+
+    <section class="details-card">
+
+        <h2>Seu acesso</h2>
+
+        <div class="detail-row">
+            <span>Usuário</span>
+            <strong>{{ request.user.username }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Função</span>
+            <strong>{{ membership.get_role_display }}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Status</span>
+            <strong>Ativo</strong>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

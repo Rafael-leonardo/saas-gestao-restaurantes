@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Novo Restaurante | Gestão Restaurante{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/restaurants.css' %}">
+{% endblock %}
+
+{% block page_name %}Novo Restaurante{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Novo restaurante</h1>
+        <p>Preencha os dados do estabelecimento.</p>
+    </div>
+
+    <a href="{% url 'restaurant_list' %}" class="btn-secondary">
+        Voltar
+    </a>
+</div>
+
+<div class="form-container">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="field-error">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <a href="{% url 'restaurant_list' %}" class="btn-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn-primary">
+                Salvar restaurante
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
